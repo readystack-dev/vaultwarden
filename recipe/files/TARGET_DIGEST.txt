@@ -1,0 +1,6 @@
+image_manifest_digest=sha256:b5649942b026845157f01132b1c7a2064381b07692e93d3b1fc2263ad31799f2
+config_digest=sha256:e709a3b0af303174c25edd6a5f1bf506723d835799e897989ffc8d001efe870e
+tag=readystack/vaultwarden:1.37.5-CE-ubuntu24.04-r4
+probe_port=8080
+probe_path=/alive
+probe_timeout=180

@@ -1,0 +1,85 @@
+{
+  "schema": "kitforge.build_recipe.v1",
+  "slug": "vaultwarden",
+  "image": "readystack/vaultwarden:1.37.5-CE-ubuntu24.04-r4",
+  "build_method": "source-rebuild-rust",
+  "source": {
+    "repo": "https://github.com/dani-garcia/vaultwarden",
+    "ref": "1.37.5",
+    "builder_image": "ubuntu:24.04",
+    "rust_toolchain_image": "rust:1.99.1-bookworm",
+    "_builder_note": "Since 2026-10-10 the build stage is ubuntu:24.04 (the runtime's own distro) with build-essential, pkg-config and libssl-dev from build_packages, and the Rust toolchain copied from the pinned rust image (source.rust_toolchain_image, 1.99.1 since 1.37.5) (rustup's portable x86_64-unknown-linux-gnu dist; no official rust image is built on Ubuntu), so the binary links the libssl3t64 it runs with. cargo vendor still runs in the rust image (source only). Native crates at 1.37.4 (unchanged at 1.37.5, built 2026-11-07) with --features sqlite: openssl-sys (system OpenSSL via pkg-config), libsqlite3-sys bundled, zstd-sys bundled, ring -- all need only cc; no cmake, perl or clang.",
+    "rust_toolchain": "1.99.1",
+    "rust_version_required": "1.97.1",
+    "cargo_features": [
+      "sqlite"
+    ],
+    "_toolchain_note": "Upstream's rust-toolchain.toml at 1.37.5 pins channel 1.99.1, profile minimal, components rustfmt and clippy (read 2026-11-07; 1.99.0 at 1.37.4), and the kit builds with exactly that toolchain: rust:1.99.1-bookworm's (source.rust_toolchain_image, by its lock digest), copied into the ubuntu:24.04 build stage. The image ships no rustfmt or clippy, so rustup would try to download them when it reads the toolchain file, a DNS failure under --network=none before cargo runs: the offline build stage sets RUSTUP_TOOLCHAIN=1.99.1 (source.rust_toolchain) so rustup uses the installed toolchain and syncs no components (rustfmt and clippy are development tools; cargo build does not need them). Cargo.toml's rust-version is 1.97.1. This note was written on 2026-06-28 for 1.95.0 (verified then on <redacted: internal host> with --network=none); the toolchain moved with the retargets and the note did not, until 2026-11-02.",
+    "_openssl_note": "--features sqlite does NOT vendor OpenSSL. The binary dynamically links libssl.so.3 + libcrypto.so.3 (verified ldd on <redacted: internal host>). Runtime base MUST install libssl.so.3: libssl3t64 on Ubuntu 24.04 (in runtime_packages). SQLite needs nothing extra (statically bundled). ALTERNATIVE not driven here: add --features vendored_openssl for a self-contained binary that needs NO libssl3 on the runtime base (costs build time/RAM); if adopted, drop libssl3t64 from runtime_packages and re-verify offline build.",
+    "vendor_build": {
+      "kind": "web_vault",
+      "url": "https://github.com/dani-garcia/bw_web_builds/releases/download/v2026.10.1/bw_web_v2026.10.1.tar.gz",
+      "version": "v2026.10.1",
+      "sha256": "354de9056c871e48db84975985e7d57c111ac6537bd4e4720488019e8638060f",
+      "tar_strip_components": 1,
+      "dst": "/web-vault",
+      "license": "GPL-3.0-only",
+      "_note": "vaultwarden 1.36.0 docker/DockerSettings.yaml pins vault_version v2026.4.1. The official image does COPY --from=vault(vaultwarden/web-vault image) /web-vault ./web-vault; we replace that registry dep with the equivalent PREBUILT release TARBALL from dani-garcia/bw_web_builds (NOT vaultwarden/vw_web_builds -> that releases path 404s; it is only the source submodule). Verified live on <redacted: internal host>: curl -fsSLI -> 302->200, 29,422,050 bytes, sha256 bc232d81..., top-level web-vault/ prefix, index.html + vw-version.json present. ONLINE vendor stage downloads+sha256-verifies+extracts into vendored/web-vault/; OFFLINE stage COPY vendored/web-vault/ /web-vault/ (never ADD <url> -> would trip the offline network gate). GPL-3.0-only is STRICTER than the AGPL server and is a SEPARATE disclosure (see image_labels + doc_facts)."
+    },
+    "source_date_epoch": 1794569017,
+    "source_date_epoch_provenance": "the time release 1.37.5-CE-ubuntu24.04-r4 was cut (2026-11-13T11:23:37Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 6ed6921cc2b0, dated 2026-11-01T21:38:18Z (source.commit_epoch).",
+    "commit": "6ed6921cc2b0e03b4d74189574d2a5e71c512e97",
+    "_retarget_2026_09_25": "1.37.3: rust-toolchain.toml pins 1.98.1 (builder + rust_toolchain moved from 1.95.0); docker/DockerSettings.yaml pins vault_version v2026.7.0 (web vault moved from v2026.4.1); RUSTUP_TOOLCHAIN removed from runtime_env \u2014 it is a build setting (the offline build stage sets it from source.rust_toolchain) and was baked into the shipped image's environment.",
+    "build_env": {
+      "VW_VERSION": "@VERSION@"
+    },
+    "_build_env_note": "vaultwarden's build.rs stamps its version from VW_VERSION, else from git; the vendor stage drops .git, so the live 1.36.0-r2 binary said 'Version info from Git not present' and GET /api/version answered \"\".",
+    "source_date_epoch_basis": "release-cut",
+    "commit_epoch": 1793569098
+  },
+  "binaries_from_source": [
+    {
+      "name": "vaultwarden",
+      "main_pkg": "vaultwarden",
+      "features": [
+        "sqlite"
+      ],
+      "out_path": "/usr/bin/vaultwarden",
+      "verify_subcmd": "--version",
+      "_note": "Single bin crate. main_pkg is reinterpreted as cargo --bin <name> (vaultwarden has one bin; --bin vaultwarden is explicit-and-safe). Offline verb the rust renderer must emit: cargo build --release --offline --locked --features \\\"sqlite\\\" --bin vaultwarden, then cp target/release/vaultwarden /vaultwarden && /vaultwarden --version. Verified on <redacted: internal host>: 36,747,088-byte ELF, ldd=libssl.so.3+libcrypto.so.3, no libsqlite3 (bundled). [profile.release] uses lto=fat + codegen-units=1 (the ~5.1G RAM peak); upstream release-low profile (thin LTO, 16 codegen-units) is the low-RAM fallback."
+    }
+  ],
+  "runtime_packages": [
+    "base-files",
+    "base-passwd",
+    "ca-certificates",
+    "coreutils",
+    "dash",
+    "gcc-14-base",
+    "libacl1",
+    "libattr1",
+    "libc6",
+    "libgcc-s1",
+    "libpcre2-8-0",
+    "libselinux1",
+    "libssl3t64",
+    "openssl",
+    "sed",
+    "tar",
+    "tzdata"
+  ],
+  "runtime_base": {
+    "kind": "chisel",
+    "shell": true,
+    "tools": [
+      "sed",
+      "tar",
+      "mv"
+    ],
+    "slices": [
+      "libssl3t64_libs",
+      "libgcc-s1_libs"
+    ],
+    "packages": "vendored/chisel/packages.tsv"
+  }
+}

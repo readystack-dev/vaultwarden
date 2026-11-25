@@ -1,0 +1,9 @@
+{
+  "schema": "kitforge.source_tree_hash.v1",
+  "slug": "vaultwarden",
+  "repo": "https://github.com/dani-garcia/vaultwarden",
+  "ref": "1.37.5",
+  "commit": "6ed6921cc2b0e03b4d74189574d2a5e71c512e97",
+  "tree_listing_sha256": "a220a57538bb53b70b9b7242a24b96f47675c6b98b8140ea821b71b0cf1b9a0d",
+  "file_count": 575
+}

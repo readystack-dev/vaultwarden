@@ -1,0 +1,107 @@
+{
+  "apt_refresh": [
+    {
+      "min_version": "2.8.4ubuntu0.1",
+      "package": "apt",
+      "reason": "CVE-2026-109518 (High): apt 2.8.3 -> 2.8.4ubuntu0.1 (CVE tick 2026-11-07T01:50Z, grype db built 2026-11-06T06:21Z, on 1.37.4-CE-ubuntu24.04-r4)"
+    },
+    {
+      "min_version": "2.8.4ubuntu0.1",
+      "package": "libapt-pkg6.0t64",
+      "reason": "CVE-2026-109518 (High): libapt-pkg6.0t64 2.8.3 -> 2.8.4ubuntu0.1 (CVE tick 2026-11-07T01:50Z, grype db built 2026-11-06T06:21Z, on 1.37.4-CE-ubuntu24.04-r4)"
+    },
+    {
+      "min_version": "10.42-4ubuntu2.2",
+      "package": "libpcre2-8-0",
+      "reason": "CVE-2026-86145, CVE-2026-89156, CVE-2026-89157, CVE-2026-89158, CVE-2026-89160, CVE-2026-89161, CVE-2026-103111 (medium): libpcre2-8-0 10.42-4ubuntu2.1 -> 10.42-4ubuntu2.2 (daily scan 2026-11-06 of 1.37.4-CE-ubuntu24.04-r4)"
+    },
+    {
+      "min_version": "2.39-0ubuntu8.12",
+      "package": "libc6",
+      "reason": "UBUNTU-CVE-2026-84243: libc6 2.39-0ubuntu8.9 -> 2.39-0ubuntu8.12"
+    }
+  ],
+  "binaries_from_component_images": [],
+  "binaries_from_source": [
+    {
+      "features": [
+        "sqlite"
+      ],
+      "main_pkg": "vaultwarden",
+      "name": "vaultwarden",
+      "out_path": "/usr/bin/vaultwarden",
+      "verify_subcmd": "--version"
+    }
+  ],
+  "build_method": "source-rebuild-rust",
+  "chain_id": 1075,
+  "dep_bumps": [],
+  "expected_residuals": [],
+  "images": [
+    {
+      "digest": "sha256:2198e4c65076e9cb0b3d695219df667c0e3b0072da64ca3c2648aca17dcecaf5",
+      "ref": "ubuntu:24.04",
+      "role": "builder"
+    },
+    {
+      "digest": "sha256:2198e4c65076e9cb0b3d695219df667c0e3b0072da64ca3c2648aca17dcecaf5",
+      "ref": "ubuntu:24.04",
+      "role": "offline_builder"
+    },
+    {
+      "digest": "sha256:e6f2cff35d0f309acf8433b4f05878ed77092602c5065cc81801177da0bb3a9c",
+      "ref": "rust:1.99.1-bookworm",
+      "role": "rust_toolchain"
+    },
+    {
+      "digest": "sha256:2198e4c65076e9cb0b3d695219df667c0e3b0072da64ca3c2648aca17dcecaf5",
+      "ref": "ubuntu:24.04",
+      "role": "base"
+    }
+  ],
+  "mod_replaces": [],
+  "runtime_base": {
+    "kind": "chisel",
+    "shell": true,
+    "slices": [
+      "libssl3t64_libs",
+      "libgcc-s1_libs"
+    ],
+    "tools": [
+      "sed",
+      "tar",
+      "mv"
+    ]
+  },
+  "schema": "kitforge.toolchain_lock.v1",
+  "slug": "vaultwarden",
+  "source": {
+    "build_env": {
+      "VW_VERSION": "@VERSION@"
+    },
+    "builder_image": "ubuntu:24.04",
+    "cargo_features": [
+      "sqlite"
+    ],
+    "commit": "6ed6921cc2b0e03b4d74189574d2a5e71c512e97",
+    "commit_epoch": 1793569098,
+    "ref": "1.37.5",
+    "repo": "https://github.com/dani-garcia/vaultwarden",
+    "rust_toolchain": "1.99.1",
+    "rust_toolchain_image": "rust:1.99.1-bookworm",
+    "rust_version_required": "1.97.1",
+    "source_date_epoch": 1794569017,
+    "source_date_epoch_basis": "release-cut",
+    "source_date_epoch_provenance": "the time release 1.37.5-CE-ubuntu24.04-r4 was cut (2026-11-13T11:23:37Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 6ed6921cc2b0, dated 2026-11-01T21:38:18Z (source.commit_epoch).",
+    "vendor_build": {
+      "dst": "/web-vault",
+      "kind": "web_vault",
+      "license": "GPL-3.0-only",
+      "sha256": "354de9056c871e48db84975985e7d57c111ac6537bd4e4720488019e8638060f",
+      "tar_strip_components": 1,
+      "url": "https://github.com/dani-garcia/bw_web_builds/releases/download/v2026.10.1/bw_web_v2026.10.1.tar.gz",
+      "version": "v2026.10.1"
+    }
+  },
+  "version": "1.37.5"
+}
