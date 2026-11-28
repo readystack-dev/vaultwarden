@@ -1,4 +1,4 @@
-# Provenance — Vaultwarden (`1.37.5-CE-ubuntu24.04-r4`)
+# Provenance — Vaultwarden (`1.37.5-CE-ubuntu24.04-r5`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -14,18 +14,18 @@ Every item below is copied from a record in this archive; the record is named in
 - Method: `source-rebuild-rust`; base image `scratch + a chiselled Ubuntu 24.04 runtime (vendored/chisel/slices.txt, packages.tsv)`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
 - Not compiled here, shipped as upstream's prebuilt files: the web UI in /web-vault is upstream's prebuilt release https://github.com/dani-garcia/bw_web_builds/releases/download/v2026.10.1/bw_web_v2026.10.1.tar.gz (sha256 `354de9056c87…`)
-- SOURCE_DATE_EPOCH: `1794569017` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1795164621` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/vaultwarden:1.37.5-CE-ubuntu24.04-r4` — index digest `sha256:c17b1254ac87c93660cec6d935081019296718b0b77e6834aa9674d25ee08e9e` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:b5649942b026845157f01132b1c7a2064381b07692e93d3b1fc2263ad31799f2` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/vaultwarden:1.37.5-CE-ubuntu24.04-r5` — index digest `sha256:101cdc5cb6909b2e50091adb91eda1ecc4614e5c4adc66aafbd4e02093884f20` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:7cee49b8efd8ce9485f679830914dde01737840478c86ad41a08f316ba7a6b1f` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/vaultwarden:1.37.5-CE-ubuntu24.04-r4`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/vaultwarden:1.37.5-CE-ubuntu24.04-r5`
 
 ## Pinned inputs, and why
 
@@ -33,5 +33,5 @@ Every item below is copied from a record in this archive; the record is named in
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-vaultwarden-1.37.5-CE-ubuntu24.04-r4.trail.json`, published beside this archive and signed with the release key (`ReadyStack-vaultwarden-1.37.5-CE-ubuntu24.04-r4.trail.json.sigstore`), and readable at https://readystack.dev/products/vaultwarden/trail/1.37.5-CE-ubuntu24.04-r4.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-vaultwarden-1.37.5-CE-ubuntu24.04-r5.trail.json`, published beside this archive and signed with the release key (`ReadyStack-vaultwarden-1.37.5-CE-ubuntu24.04-r5.trail.json.sigstore`), and readable at https://readystack.dev/products/vaultwarden/trail/1.37.5-CE-ubuntu24.04-r5.
 

@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:b5649942b026845157f01132b1c7a2064381b07692e93d3b1fc2263ad31799f2
-config_digest=sha256:e709a3b0af303174c25edd6a5f1bf506723d835799e897989ffc8d001efe870e
-tag=readystack/vaultwarden:1.37.5-CE-ubuntu24.04-r4
+image_manifest_digest=sha256:7cee49b8efd8ce9485f679830914dde01737840478c86ad41a08f316ba7a6b1f
+config_digest=sha256:36c8725d9564b1da35df24ae57476a516cfb96becba470a5e380f9c5e00f8add
+tag=readystack/vaultwarden:1.37.5-CE-ubuntu24.04-r5
 probe_port=8080
 probe_path=/alive
 probe_timeout=180
