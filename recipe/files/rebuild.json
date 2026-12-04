@@ -11,9 +11,9 @@
       "ref": "rust:1.99.1-bookworm@sha256:e6f2cff35d0f309acf8433b4f05878ed77092602c5065cc81801177da0bb3a9c"
     },
     {
-      "digest": "sha256:9a04f13b3f80ef056361e30868593b1cfd2279fe19e4081cb93a90bf56819d6a",
-      "layout": "bases/ubuntu_24.04_9c7f200c07e3.oci",
-      "ref": "ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289"
+      "digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
+      "layout": "bases/ubuntu_24.04_261d8cb462e9.oci",
+      "ref": "ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2"
     }
   ],
   "engine": {
@@ -26,8 +26,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1795164621,
-    "tree_hash": "sha256:e92840a27fbe4ba5cbe352dd3f6ee2f4ce98a0d9ab01cab563d2c43aa270b7cb"
+    "source_date_epoch": 1796332978,
+    "tree_hash": "sha256:e031f37a44e9baab1766ebda3dd7687fbf14b7087730e9503da542a316fb2af2"
   },
   "probe": {
     "http_path": "/alive",
@@ -36,8 +36,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:36c8725d9564b1da35df24ae57476a516cfb96becba470a5e380f9c5e00f8add",
-    "image_manifest_digest": "sha256:7cee49b8efd8ce9485f679830914dde01737840478c86ad41a08f316ba7a6b1f",
-    "name": "docker.io/readystack/vaultwarden:1.37.5-CE-ubuntu24.04-r5"
+    "config_digest": "sha256:5b30d3da6c0ca934b65ea141aea662e9f58d0e26fb53dd2081ab333012d8505c",
+    "image_manifest_digest": "sha256:8e4d7be504044f3772cfac6b45c0ca0bbd27728767653721dc83155b46d83aa0",
+    "name": "docker.io/readystack/vaultwarden:1.37.5-CE-ubuntu24.04-r7"
   }
 }

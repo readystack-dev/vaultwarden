@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "vaultwarden",
-  "image": "readystack/vaultwarden:1.37.5-CE-ubuntu24.04-r5",
+  "image": "readystack/vaultwarden:1.37.5-CE-ubuntu24.04-r7",
   "build_method": "source-rebuild-rust",
   "source": {
     "repo": "https://github.com/dani-garcia/vaultwarden",
@@ -26,8 +26,8 @@
       "license": "GPL-3.0-only",
       "_note": "vaultwarden 1.36.0 docker/DockerSettings.yaml pins vault_version v2026.4.1. The official image does COPY --from=vault(vaultwarden/web-vault image) /web-vault ./web-vault; we replace that registry dep with the equivalent PREBUILT release TARBALL from dani-garcia/bw_web_builds (NOT vaultwarden/vw_web_builds -> that releases path 404s; it is only the source submodule). Verified live on <redacted: internal host>: curl -fsSLI -> 302->200, 29,422,050 bytes, sha256 bc232d81..., top-level web-vault/ prefix, index.html + vw-version.json present. ONLINE vendor stage downloads+sha256-verifies+extracts into vendored/web-vault/; OFFLINE stage COPY vendored/web-vault/ /web-vault/ (never ADD <url> -> would trip the offline network gate). GPL-3.0-only is STRICTER than the AGPL server and is a SEPARATE disclosure (see image_labels + doc_facts)."
     },
-    "source_date_epoch": 1795164621,
-    "source_date_epoch_provenance": "the time release 1.37.5-CE-ubuntu24.04-r5 was cut (2026-11-20T08:50:21Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 6ed6921cc2b0, dated 2026-11-01T21:38:18Z (source.commit_epoch).",
+    "source_date_epoch": 1796332978,
+    "source_date_epoch_provenance": "the time release 1.37.5-CE-ubuntu24.04-r7 was cut (2026-12-03T21:22:58Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 6ed6921cc2b0, dated 2026-11-01T21:38:18Z (source.commit_epoch).",
     "commit": "6ed6921cc2b0e03b4d74189574d2a5e71c512e97",
     "_retarget_2026_09_25": "1.37.3: rust-toolchain.toml pins 1.98.1 (builder + rust_toolchain moved from 1.95.0); docker/DockerSettings.yaml pins vault_version v2026.7.0 (web vault moved from v2026.4.1); RUSTUP_TOOLCHAIN removed from runtime_env \u2014 it is a build setting (the offline build stage sets it from source.rust_toolchain) and was baked into the shipped image's environment.",
     "build_env": {
